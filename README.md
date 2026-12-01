@@ -108,6 +108,7 @@ cannot read, so those repositories link the packages with a script instead.
   The config imports `vite` and `@vitejs/plugin-react` from your repository, so list both as devDependencies in your
   **root** `package.json`. If you use `@chap-blocks/modeling`, its guides are MDX: add the MDX plugin and
   `publicDir` the way [`apps/reference/vite.config.ts`](apps/reference/vite.config.ts) does.
+  An app with its own Vite config can keep it; see [integrating with an existing application](docs/reuse.md#integrating-with-an-existing-application).
 - **DHIS2 App Platform** (`d2-app-scripts`): no build configuration is needed. `d2-app-scripts build` and `start` compile
   the blocks' TypeScript, JSX and CSS Modules as they are. This was tested with `@chap-blocks/ui/datasets` in apps
   created by `d2-app-scripts init --typescript` with pnpm, npm and yarn 1. Map blocks were not tested there.
@@ -128,8 +129,9 @@ Mount `CssVariables` from `@dhis2/ui` once in your app (see [reuse](docs/reuse.m
 Your repository pins an exact chap-blocks commit, so a push here never changes another project by itself. To update:
 
 ```sh
+before=$(git -C vendor/chap-blocks rev-parse HEAD)
 git submodule update --remote vendor/chap-blocks   # move to the tip of main
-git -C vendor/chap-blocks log --oneline ORIG_HEAD..HEAD
+git -C vendor/chap-blocks log --oneline "$before"..HEAD
 pnpm install && pnpm check                          # or npm/yarn, and your own checks
 git add vendor/chap-blocks pnpm-lock.yaml && git commit -m "chore: update chap-blocks"
 ```

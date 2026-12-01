@@ -6,6 +6,7 @@ No package has been published. Add this repository to yours as a git submodule. 
 | --- | --- | --- |
 | One search field | `packages/ui/src/search.tsx` alone | Your local file; only React required |
 | Typed API calls | `packages/api` | `@chap-blocks/api` |
+| Pure chart transformations and view-model types (no DOM) | `packages/ui`, `packages/core`, `packages/api` | `@chap-blocks/ui/utils` |
 | Calendar helpers | `packages/core` | `@chap-blocks/core` |
 | Charts/maps/tables/layout | `packages/ui`, `packages/core`, `packages/api` | `@chap-blocks/ui/charts`, `/maps`, `/tables`, `/layout` |
 | Dataset builder, location picker | `packages/ui`, `packages/core`, `packages/api` | `@chap-blocks/ui/datasets` |
@@ -63,3 +64,17 @@ Use data hooks and UI blocks when you want a completely different navigation str
 ## Extending
 
 Add presentational UI under `packages/ui`; add server contracts through the OpenAPI generator; add a domain composition under `packages/modeling`. Keep endpoint details out of visual blocks. Do not import `apps/reference` from a package. Add a subpath export when a new independent consumer needs one.
+
+## Integrating with an existing application
+
+Keep the host's router, providers, build config and CSS reset. Props-only blocks need no `ChapProvider`; only runtime hooks and composed screens do. Import through the package subpaths, not `packages/*/src` paths.
+
+If the host has its own Vite config (instead of `chapAppConfig`), add `resolve.dedupe` for `react`, `react-dom`, `@tanstack/react-query` and `highcharts`, and copy `optimizeDeps` from [the shared config](../deploy/vite-app.config.ts) if you use maps. Check a development and a production build: `tsc` does not exercise CSS, workers or browser modules.
+
+For Node tests and schemas, import pure transformations, constants and view-model types from `@chap-blocks/ui/utils`. The root `@chap-blocks/ui` barrel also loads browser components.
+
+```ts
+import { buildPredictionSeries, monitoringSeries, OUTBREAK_PROBABILITY_OPTIONS } from '@chap-blocks/ui/utils';
+```
+
+CI jobs that install the workspace must check out submodules first (`actions/checkout` with `submodules: recursive`). Don't run `git submodule update --remote` in CI: it should build the pinned commit.

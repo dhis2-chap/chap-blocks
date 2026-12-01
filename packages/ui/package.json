@@ -19,7 +19,8 @@
     "./layout": "./src/ui/index.ts",
     "./tables": "./src/tables.ts",
     "./metrics": "./src/metrics.ts",
-    "./datasets": "./src/datasets.ts"
+    "./datasets": "./src/datasets.ts",
+    "./utils": "./src/utils.ts"
   },
   "name": "@chap-blocks/ui",
   "dependencies": {
