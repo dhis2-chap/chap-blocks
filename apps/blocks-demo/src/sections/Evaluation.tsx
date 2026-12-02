@@ -92,7 +92,7 @@ function ComparisonExample() {
     return (
         <>
             <div className="toolbar">
-                <span>Drag across a plot to zoom both.</span>
+                <span>Drag horizontally to zoom time on both plots. Drag vertically to zoom values on one plot.</span>
                 {zoom && (
                     <button type="button" className="chip" onClick={() => setZoom(null)}>Reset zoom</button>
                 )}
@@ -134,7 +134,7 @@ const resultPlotProps = [
     { name: 'data', type: 'HighChartsData', required: true, description: '{ periods, ranges, midranges?, averages, realValues? } as produced by evaluationResultToViewData.' },
     { name: 'modelName', type: 'string', required: true, description: 'Shown as the subtitle ("Model: …").' },
     { name: 'nameLabel', type: 'string', description: 'Replaces the "Model" prefix in the subtitle.' },
-    { name: 'maxY', type: 'number', description: 'Fixed y-axis max for comparable plots.' },
+    { name: 'maxY', type: 'number', description: 'Upper bound of the y-axis before zooming.' },
     { name: 'zoomRange / onZoomChange', type: 'ZoomRange | null / (range) => void', description: 'Controlled x-axis zoom.' },
 ];
 
@@ -195,7 +195,7 @@ export function EvaluationGroup() {
                     { name: 'orgUnitsData', type: 'EvaluationPerOrgUnit', required: true, description: '{ orgUnitId, orgUnitName, models: ModelData[] }.' },
                     { name: 'nameLabel', type: 'string', description: 'Subtitle prefix for every plot.' },
                     { name: 'maxY', type: 'number', description: 'Shared y-axis max; see getStableMaxYByOrgUnitId.' },
-                    { name: 'zoomRange / onZoomChange', type: 'ZoomRange | null / (range) => void', description: 'Synchronised zoom across the row.' },
+                    { name: 'zoomRange / onZoomChange', type: 'ZoomRange | null / (range) => void', description: 'Synchronised time range across the row.' },
                 ]}
                 code={comparisonCode}
                 wide

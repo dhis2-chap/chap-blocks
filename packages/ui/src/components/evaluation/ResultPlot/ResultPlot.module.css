@@ -1,0 +1,4 @@
+/* The host provides the reset button while the time range is shared. */
+.sharedTimeZoom :global(.highcharts-reset-zoom) {
+    display: none;
+}
