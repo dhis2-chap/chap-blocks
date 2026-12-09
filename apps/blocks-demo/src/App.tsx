@@ -6,6 +6,7 @@ import { MapsTablesGroup } from './sections/MapsTables';
 import { LayoutGroup } from './sections/Layout';
 import { ControlsGroup } from './sections/Controls';
 import { DatasetsGroup } from './sections/Datasets';
+import { GuidedDatasetBuilderGroup } from './sections/GuidedDatasetBuilder';
 import { ClientGroup } from './sections/Client';
 import { MonitoringGroup } from './sections/Monitoring';
 import { ModelComparisonGroup } from './sections/ModelComparison';
@@ -85,6 +86,7 @@ const NAV: NavGroup[] = [
         title: 'Datasets',
         items: [
             { id: 'dataset-builder', label: 'DatasetBuilder' },
+            { id: 'guided-dataset-builder', label: 'GuidedDatasetBuilder' },
             { id: 'location-picker', label: 'LocationPicker' },
         ],
     },
@@ -223,6 +225,7 @@ export function App() {
                     <LayoutGroup />
                     <ControlsGroup />
                     <DatasetsGroup />
+                    <GuidedDatasetBuilderGroup />
                     <ClientGroup />
                     <footer className="footer">
                         <p>

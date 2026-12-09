@@ -8,3 +8,4 @@ export {
     toDatasetModels,
     type ModelSupport as DatasetModelSupport,
 } from '../components/NewDatasetForm/utils/datasetModels';
+export { GuidedDatasetForm, createDhis2DatasetSource, toDatasetFormValues } from '../components/GuidedDatasetForm';

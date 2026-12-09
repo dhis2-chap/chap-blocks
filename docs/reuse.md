@@ -9,7 +9,7 @@ No package has been published. Add this repository to yours as a git submodule. 
 | Pure chart transformations and view-model types (no DOM) | `packages/ui`, `packages/core`, `packages/api` | `@chap-blocks/ui/utils` |
 | Calendar helpers | `packages/core` | `@chap-blocks/core` |
 | Charts/maps/tables/layout | `packages/ui`, `packages/core`, `packages/api` | `@chap-blocks/ui/charts`, `/maps`, `/tables`, `/layout` |
-| Dataset builder, location picker | `packages/ui`, `packages/core`, `packages/api` | `@chap-blocks/ui/datasets` |
+| Dataset builder, guided dataset builder, location picker | `packages/ui`, `packages/core`, `packages/api` | `@chap-blocks/ui/datasets` |
 | Data hooks and notifications | `packages/runtime`, `packages/api` | `@chap-blocks/runtime` |
 | Full domain screens | All five packages | `@chap-blocks/modeling/datasets`, `/evaluations`, `/models`, `/predictions`, `/jobs`, `/alerts` |
 

@@ -1,0 +1,86 @@
+.strip {
+    margin: 0;
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.plot {
+    position: relative;
+    height: 44px;
+    border-bottom: 1px solid var(--colors-grey400, #a0adba);
+    cursor: crosshair;
+}
+
+.compact .plot {
+    height: 20px;
+}
+
+.track {
+    position: relative;
+    height: 4px;
+}
+
+.highlight {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--colors-grey700, #4a5768);
+    border-radius: 2px;
+}
+
+.bar {
+    position: absolute;
+    bottom: 0;
+    box-sizing: border-box;
+    border-left: 1px solid transparent;
+    background-clip: padding-box;
+    background-color: var(--colors-blue300, #93c5fd);
+    border-radius: 2px 2px 0 0;
+}
+
+.complete {
+    background-color: var(--colors-blue700, #1d4ed8);
+}
+
+.cursor {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    outline: 1px solid var(--colors-grey900, #212934);
+    pointer-events: none;
+}
+
+.tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    z-index: 2;
+    display: grid;
+    gap: 2px;
+    padding: 6px 8px;
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--colors-grey900, #212934);
+    background: var(--colors-white, #fff);
+    border: 1px solid var(--colors-grey400, #a0adba);
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(33, 41, 52, 0.15);
+    pointer-events: none;
+}
+
+.axis {
+    position: relative;
+    height: 14px;
+    font-size: 11px;
+    color: var(--colors-grey700, #4a5768);
+}
+
+.axis span {
+    position: absolute;
+    top: 0;
+}
+
+.caption {
+    font-size: 12px;
+    color: var(--colors-grey700, #4a5768);
+}
