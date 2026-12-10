@@ -7,6 +7,7 @@ import { Button, IconArrowLeft16 } from '@dhis2/ui';
 import { useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../features/common-features/PageHeader/PageHeader';
 import { NewDatasetForm } from '../../components/NewDatasetForm';
+import { GuidedDatasetForm } from '../../components/GuidedDatasetForm';
 import styles from './NewDatasetPage.module.css';
 
 export const NewDatasetPage: React.FC = () => {
@@ -31,8 +32,14 @@ export const NewDatasetPage: React.FC = () => {
                 {i18n.t('Back to datasets')}
             </Button>
 
-            <TabBar><Tab selected={source === 'files'} onClick={() => setSource('files')}>Upload files</Tab>{dhis2Url && <Tab selected={source === 'dhis2'} onClick={() => setSource('dhis2')}>Import from DHIS2</Tab>}</TabBar>
-            {source === 'files' ? <DatasetUpload /> : <NewDatasetForm />}
+            <TabBar>
+                <Tab selected={source === 'files'} onClick={() => setSource('files')}>{i18n.t('Upload files')}</Tab>
+                {dhis2Url && <Tab selected={source === 'dhis2'} onClick={() => setSource('dhis2')}>{i18n.t('Import from DHIS2')}</Tab>}
+                {dhis2Url && <Tab selected={source === 'guided'} onClick={() => setSource('guided')}>{i18n.t('Guided DHIS2 import')}</Tab>}
+            </TabBar>
+            {source === 'files' && <DatasetUpload />}
+            {source === 'dhis2' && <NewDatasetForm />}
+            {source === 'guided' && <GuidedDatasetForm />}
         </div>
     );
 };

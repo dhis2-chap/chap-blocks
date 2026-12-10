@@ -1,0 +1,17 @@
+.card {
+    padding: 24px;
+}
+
+.notices {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.notices:empty {
+    display: none;
+}
+
+.noticeActions {
+    margin-top: 8px;
+}

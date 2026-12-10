@@ -21,6 +21,16 @@ export function chapAppConfig({ port, extend }: { port: number; extend?: Partial
                         changeOrigin: true,
                         rewrite: (path: string) => path.replace(/^\/chap-api/, ''),
                     },
+                    // Optional: a remote DHIS2 at /dhis2-api, so the browser needs no CORS or cross-site cookies.
+                    // Set the DHIS2 URL in Settings to /dhis2-api. The credential stays in your local env file.
+                    ...(env.DHIS2_PROXY_TARGET && {
+                        '/dhis2-api': {
+                            target: env.DHIS2_PROXY_TARGET,
+                            changeOrigin: true,
+                            rewrite: (path: string) => path.replace(/^\/dhis2-api/, ''),
+                            headers: env.DHIS2_PROXY_AUTHORIZATION ? { Authorization: env.DHIS2_PROXY_AUTHORIZATION } : undefined,
+                        },
+                    }),
                 },
             },
             preview: { host: '127.0.0.1', port },

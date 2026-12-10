@@ -59,7 +59,13 @@ export function createDataSource(
             window.location.origin,
         );
         Object.entries(params ?? {}).forEach(([key, value]) => {
-            if (value != null)
+            if (value == null) return;
+            // DHIS2 combines repeated filters with AND; a comma-joined filter is one invalid filter.
+            if (key === 'filter' && Array.isArray(value))
+                value.forEach((filter) =>
+                    url.searchParams.append(key, String(filter)),
+                );
+            else
                 url.searchParams.set(
                     key,
                     Array.isArray(value) ? value.join(',') : String(value),

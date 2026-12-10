@@ -74,4 +74,20 @@ describe('host-independent settings and optional data source', () => {
         expect(init.credentials).toBe('include');
         expect(init.headers).toEqual({});
     });
+
+    it('repeats DHIS2 filters and comma-joins other array params', async () => {
+        vi.stubGlobal('window', { location: { origin: 'http://app.local' } });
+        const fetcher = vi.fn(async () => new Response(JSON.stringify({}), { status: 200 }));
+        vi.stubGlobal('fetch', fetcher);
+        const source = createDataSource('/chap', 'https://dhis.example');
+        await source.query({
+            items: {
+                resource: 'dataItems',
+                params: { filter: ['displayName:ilike:dengue', 'dimensionItemType:in:[DATA_ELEMENT,INDICATOR]'], fields: ['id', 'displayName'] },
+            },
+        });
+        const [url] = (fetcher.mock.calls as unknown as [URL][])[0];
+        expect(url.searchParams.getAll('filter')).toEqual(['displayName:ilike:dengue', 'dimensionItemType:in:[DATA_ELEMENT,INDICATOR]']);
+        expect(url.searchParams.get('fields')).toBe('id,displayName');
+    });
 });

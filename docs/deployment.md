@@ -28,6 +28,8 @@ The container serves only the frontend and reverse proxy. Chap's database, worke
 
 Use an HTTPS DHIS2 URL in Settings. The data-source adapter sends requests to that instance with browser credentials. A separately hosted DHIS2 instance must allow the frontend origin and credentialed requests; browser cookie policy also applies. If that is not possible, expose the DHIS2 API through your own authenticated gateway. No Chap token is sent to DHIS2.
 
+In development, the apps can proxy a remote DHIS2 at `/dhis2-api` instead. Set `DHIS2_PROXY_TARGET` (for example `https://play.im.dhis2.org/dev`) and, if it needs a login, `DHIS2_PROXY_AUTHORIZATION` (`Basic <base64 of user:password>` or `ApiToken <token>`) in the app's `.env.local`, which is not committed, then use `/dhis2-api` as the DHIS2 URL in Settings. The proxy adds the credential to every request, so use it only on your own machine.
+
 Browser-local preferences do not become shared DHIS2 datastore records. Modeling defaults are stored on Chap and remain shared.
 
 ## Vercel (all reference apps, one project)
